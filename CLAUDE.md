@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a RAG (Retrieval-Augmented Generation) chatbot built with the Vercel AI SDK. It demonstrates a knowledge base system where users can store information and the AI agent retrieves relevant context using vector embeddings before answering questions.
 
-**Stack**: Next.js 14 (App Router) + Vercel AI SDK + OpenAI + Drizzle ORM + Postgres with pgvector
+**Stack**: Next.js 14 (App Router) + Vercel AI SDK (v5) + Drizzle ORM + Postgres with pgvector
 
 ## Development Commands
 
@@ -71,14 +71,6 @@ npm run db:drop            # Drop migration files
 - Runs automatically before dev server starts (package.json:6)
 - Runs on `postinstall` hook (package.json:18)
 - Ensures database schema is always up-to-date
-
-### Environment Configuration
-
-Environment variables are validated using `@t3-oss/env-nextjs` (lib/env.mjs).
-
-Required variables:
-- `DATABASE_URL`: Postgres connection string (must include pgvector support)
-- `OPENAI_API_KEY`: OpenAI API key (accessed via AI SDK, not in env.mjs)
 
 ### Important Implementation Details
 
